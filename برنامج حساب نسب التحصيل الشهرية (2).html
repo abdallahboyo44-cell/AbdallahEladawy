@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة مياه الشرب والصرف الصحي بالدقهلية - منطقة منية النصر</title>
+
+    <!-- خطوط عربية متصلة وواضحة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- مكتبات التصدير -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        /* ضبط الخط العربي ومنع تباعد الحروف نهائياً */
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Tajawal', Tahoma, Arial, sans-serif;
+            letter-spacing: 0 !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f1f8 0%, #dbeafe 50%, #f0f9ff 100%);
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* أمواج مائية خفيفة في الخلفية */
+        .bg-waves {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        /* ورقة التقرير A4 الكاملة */
+        .a4-sheet {
+            width: 100%;
+            max-width: 794px;
+            min-height: 1123px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #ffffff;
+            margin: 0 auto;
+        }
+
+        .a4-fixed-export {
+            width: 794px !important;
+            height: 1123px !important;
+            min-height: 1123px !important;
+            max-height: 1123px !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            overflow: hidden !important;
+        }
+
+        /* إخفاء أسهم حقول الأرقام */
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        .progress-bar-fill {
+            transition: width 0.35s ease;
+        }
+
+        /* إعدادات الطباعة على صفحة A4 واحدة كاملة */
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        @media print {
+            html, body {
+                width: 210mm !important;
+                height: 297mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                overflow: hidden !important;
+            }
+            .bg-waves,
+            .no-print {
+                display: none !important;
+            }
+            .page-container {
+                width: 210mm !important;
+                height: 297mm !important;
+                max-width: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            #report-area {
+                width: 210mm !important;
+                height: 297mm !important;
+                min-height: 297mm !important;
+                max-height: 297mm !important;
+                max-width: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                page-break-after: avoid !important;
+                page-break-inside: avoid !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية مائية ناعمة -->
+    <div class="bg-waves" aria-hidden="true">
+        <svg class="absolute bottom-0 left-0 w-full h-56 text-sky-200/50" viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path fill="currentColor" d="M0,192L60,181.3C120,171,240,149,360,160C480,171,600,213,720,213.3C840,213,960,171,1080,154.7C1200,139,1320,149,1380,154.7L1440,160L1440,320L0,320Z"></path>
+        </svg>
+        <svg class="absolute bottom-0 left-0 w-full h-40 text-teal-200/35" viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path fill="currentColor" d="M0,256L80,234.7C160,213,320,171,480,176C640,181,800,235,960,240C1120,245,1280,203,1360,181.3L1440,160L1440,320L0,320Z"></path>
+        </svg>
+    </div>
+
+    <div class="page-container relative z-10 max-w-[840px] mx-auto px-2 sm:px-4 py-4 sm:py-6">
+
+        <!-- التقرير الكامل على صفحة A4 واحدة -->
+        <div id="report-area" class="a4-sheet rounded-2xl overflow-hidden border border-slate-200 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.22)]">
+
+            <!-- الهيدر العلوي -->
+            <header class="relative bg-gradient-to-l from-[#0f172a] via-[#1e3a8a] to-[#1d4ed8] text-white px-6 py-6 overflow-hidden shrink-0">
+                <div class="absolute -left-14 -top-14 w-52 h-52 rounded-full bg-white/10 pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-center sm:text-right">
+                        <div class="w-16 h-16 shrink-0 rounded-2xl bg-white/15 border border-white/30 flex items-center justify-center shadow-lg">
+                            <svg class="w-9 h-9 text-[#fbbf24]" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-xl sm:text-2xl font-black text-white leading-snug">
+                                شركة مياه الشرب والصرف الصحي بالدقهلية - منطقة منية النصر
+                            </h1>
+                            <p class="text-sm sm:text-base font-bold text-sky-200 mt-1">
+                                تقرير حساب نسب التحصيل الشهري
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- التاريخ والوقت التلقائي -->
+                    <div class="bg-white/15 border border-amber-300/50 rounded-2xl px-4 py-3 text-center sm:text-left min-w-[210px]">
+                        <div id="live-day" class="text-xs font-extrabold text-amber-300">--</div>
+                        <div id="live-date" class="text-xs sm:text-sm font-bold text-sky-50 mt-0.5">--/--/----</div>
+                        <div id="live-time" class="text-lg font-black text-white mt-0.5" dir="ltr">00:00:00</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- جسم التقرير -->
+            <main class="flex-1 flex flex-col justify-between gap-4 px-6 py-5 bg-white">
+
+                <!-- بيانات المحصل -->
+                <section class="rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-base font-extrabold text-[#0f172a] flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#1d4ed8]"></span>
+                            بيانات المحصل
+                        </h2>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label for="collector-name" class="block text-xs font-extrabold text-slate-700 mb-1.5">اسم المحصل</label>
+                            <input type="text" id="collector-name" placeholder="أدخل اسم المحصل"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1d4ed8] focus:ring-2 focus:ring-blue-100 outline-none text-sm font-bold text-slate-900 bg-white">
+                        </div>
+                        <div>
+                            <label for="collector-code" class="block text-xs font-extrabold text-slate-700 mb-1.5">كود المحصل</label>
+                            <input type="text" id="collector-code" placeholder="أدخل كود المحصل" dir="ltr"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1d4ed8] focus:ring-2 focus:ring-blue-100 outline-none text-sm font-bold text-slate-900 bg-white text-right">
+                        </div>
+                        <div>
+                            <label for="collector-phone" class="block text-xs font-extrabold text-slate-700 mb-1.5">رقم الهاتف</label>
+                            <input type="tel" id="collector-phone" placeholder="01xxxxxxxxx" dir="ltr"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1d4ed8] focus:ring-2 focus:ring-blue-100 outline-none text-sm font-bold text-slate-900 bg-white text-right">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- مربع بيانات الإصدار -->
+                <section class="rounded-2xl border-2 border-[#0284c7]/40 bg-[#f0f9ff] p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-base font-extrabold text-sky-950 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#0284c7]"></span>
+                            بيانات الإصدار
+                        </h2>
+                        <span class="text-xs font-extrabold text-[#0284c7] bg-white px-3 py-1 rounded-full border border-sky-200">
+                            الإصدار الشهري
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="bg-white rounded-xl p-3 border border-sky-200">
+                            <label for="issue-total" class="block text-xs font-extrabold text-sky-950 mb-1.5">إجمالي الإصدار</label>
+                            <div class="relative">
+                                <input type="number" id="issue-total" step="any" min="0" placeholder="0.00"
+                                    class="w-full px-3 py-2 pl-12 rounded-lg border border-sky-200 focus:border-[#0284c7] outline-none text-base font-black text-sky-950 bg-sky-50/40">
+                                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-[#0284c7]">ج.م</span>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 border border-sky-200">
+                            <label for="issue-collected" class="block text-xs font-extrabold text-sky-950 mb-1.5">إجمالي المحصل من الإصدار</label>
+                            <div class="relative">
+                                <input type="number" id="issue-collected" step="any" min="0" placeholder="0.00"
+                                    class="w-full px-3 py-2 pl-12 rounded-lg border border-sky-200 focus:border-[#0284c7] outline-none text-base font-black text-emerald-700 bg-sky-50/40">
+                                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-emerald-700">ج.م</span>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 border border-sky-200 flex flex-col justify-between">
+                            <span class="block text-xs font-extrabold text-sky-950 mb-1">نسبة التحصيل من الإصدار</span>
+                            <div class="flex items-center justify-between">
+                                <span id="issue-percent-text" class="text-xl font-black text-[#0284c7]" dir="ltr">0.00%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-sky-100 rounded-full overflow-hidden mt-2">
+                                <div id="issue-progress" class="progress-bar-fill h-full bg-[#0284c7] rounded-full" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- مربع بيانات الربط -->
+                <section class="rounded-2xl border-2 border-[#0d9488]/40 bg-[#f0fdfa] p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-base font-extrabold text-teal-950 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#0d9488]"></span>
+                            بيانات الربط
+                        </h2>
+                        <span class="text-xs font-extrabold text-[#0d9488] bg-white px-3 py-1 rounded-full border border-teal-200">
+                            الربط الشهري
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="bg-white rounded-xl p-3 border border-teal-200">
+                            <label for="rabt-total" class="block text-xs font-extrabold text-teal-950 mb-1.5">إجمالي الربط</label>
+                            <div class="relative">
+                                <input type="number" id="rabt-total" step="any" min="0" placeholder="0.00"
+                                    class="w-full px-3 py-2 pl-12 rounded-lg border border-teal-200 focus:border-[#0d9488] outline-none text-base font-black text-teal-950 bg-teal-50/40">
+                                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-[#0d9488]">ج.م</span>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 border border-teal-200">
+                            <label for="rabt-collected" class="block text-xs font-extrabold text-teal-950 mb-1.5">إجمالي المحصل من الربط</label>
+                            <div class="relative">
+                                <input type="number" id="rabt-collected" step="any" min="0" placeholder="0.00"
+                                    class="w-full px-3 py-2 pl-12 rounded-lg border border-teal-200 focus:border-[#0d9488] outline-none text-base font-black text-emerald-700 bg-teal-50/40">
+                                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-emerald-700">ج.م</span>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 border border-teal-200 flex flex-col justify-between">
+                            <span class="block text-xs font-extrabold text-teal-950 mb-1">نسبة التحصيل من الربط</span>
+                            <div class="flex items-center justify-between">
+                                <span id="rabt-percent-text" class="text-xl font-black text-[#0d9488]" dir="ltr">0.00%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-teal-100 rounded-full overflow-hidden mt-2">
+                                <div id="rabt-progress" class="progress-bar-fill h-full bg-[#0d9488] rounded-full" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ملخص ربط الشهر ونسبة الشهر -->
+                <section class="rounded-2xl overflow-hidden shadow-lg bg-gradient-to-l from-[#0f172a] to-[#1e3a8a] text-white p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-extrabold text-white">ملخص ربط الشهر ونسبة الشهر</h2>
+                        <span class="text-xs font-bold text-amber-200 bg-white/10 border border-amber-300/30 px-3 py-1 rounded-full">
+                            إجمالي الشهر
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white/10 border border-white/15 rounded-xl p-4 text-center">
+                            <div class="text-xs font-bold text-sky-200 mb-1">إجمالي ربط الشهر</div>
+                            <div class="text-2xl font-black text-white" dir="ltr">
+                                <span id="month-total">0.00</span>
+                                <span class="text-xs font-bold text-sky-200 mr-1">ج.م</span>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-xl p-4 text-center">
+                            <div class="text-xs font-bold text-emerald-200 mb-1">المحصل من إجمالي الشهر</div>
+                            <div class="text-2xl font-black text-emerald-300" dir="ltr">
+                                <span id="month-collected">0.00</span>
+                                <span class="text-xs font-bold text-emerald-200 mr-1">ج.م</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-950/35 border border-amber-300/40 rounded-xl p-4 text-center">
+                            <div class="text-xs font-bold text-amber-200 mb-1">النسبة المئوية المحصلة من إجمالي الشهر</div>
+                            <div id="month-percent-text" class="text-3xl font-black text-[#fbbf24]" dir="ltr">0.00%</div>
+                            <div class="w-full h-2.5 bg-slate-950/60 rounded-full overflow-hidden mt-2">
+                                <div id="month-progress" class="progress-bar-fill h-full bg-gradient-to-l from-[#fbbf24] to-[#38bdf8] rounded-full" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- التذييل الرسمي -->
+            <footer class="bg-[#f8fafc] px-6 py-4 text-center border-t-4 border-[#0284c7] shrink-0">
+                <p class="text-sm font-extrabold text-[#0f172a] leading-relaxed">
+                    مصمم الموقع الفنان عبدالله العدوي أمين الثقافة والفنون بحزب حماة الوطن أمانة منية النصر
+                </p>
+                <p class="text-xs font-bold text-slate-600 mt-1">
+                    الموظف بشركة مياه الشرب والصرف الصحى بالدقهلية منطقة منية النصر
+                </p>
+            </footer>
+
+        </div>
+
+        <!-- أزرار التحكم أسفل التقرير -->
+        <div class="no-print mt-5 bg-white/95 backdrop-blur-sm rounded-2xl shadow-md border border-slate-200 p-3 sm:p-4 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <button type="button" onclick="openPrintPreview()"
+                class="flex-1 sm:flex-none min-w-[140px] bg-[#0f172a] hover:bg-[#1e3a8a] text-white font-bold py-3 px-5 rounded-xl shadow transition-all text-sm active:scale-95">
+                معاينة وطباعة
+            </button>
+            <button type="button" id="btn-pdf" onclick="downloadPDF()"
+                class="flex-1 sm:flex-none min-w-[130px] bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 px-5 rounded-xl shadow transition-all text-sm active:scale-95">
+                تحميل PDF
+            </button>
+            <button type="button" id="btn-img" onclick="downloadImage()"
+                class="flex-1 sm:flex-none min-w-[130px] bg-[#0d9488] hover:bg-teal-700 text-white font-bold py-3 px-5 rounded-xl shadow transition-all text-sm active:scale-95">
+                حفظ كصورة
+            </button>
+            <button type="button" onclick="openResetModal()"
+                class="flex-1 sm:flex-none min-w-[130px] bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 px-5 rounded-xl border border-slate-300 transition-all text-sm active:scale-95">
+                مسح البيانات
+            </button>
+        </div>
+
+    </div>
+
+    <!-- نافذة معاينة الطباعة -->
+    <div id="print-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-3 sm:p-5">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-200">
+            <div class="bg-gradient-to-l from-[#0f172a] to-[#1d4ed8] text-white px-5 py-3.5 flex items-center justify-between">
+                <h3 class="font-extrabold text-base sm:text-lg">معاينة الطباعة على ورقة A4</h3>
+                <button type="button" onclick="closeModal('print-modal')" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-lg font-bold">×</button>
+            </div>
+            <div id="print-preview-container" class="p-4 overflow-y-auto flex-1 bg-slate-300 flex justify-center"></div>
+            <div class="p-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-center gap-3">
+                <button type="button" onclick="executePrintNow()"
+                    class="flex-1 sm:flex-none min-w-[180px] bg-[#0f172a] hover:bg-[#1e3a8a] text-white font-bold py-2.5 px-6 rounded-xl shadow transition-all text-sm active:scale-95">
+                    طباعة الآن
+                </button>
+                <button type="button" onclick="closeModal('print-modal')"
+                    class="flex-1 sm:flex-none min-w-[120px] bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 px-5 rounded-xl transition-all text-sm">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة معاينة وتحميل الصورة -->
+    <div id="image-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-3 sm:p-5">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-200">
+            <div class="bg-gradient-to-l from-[#0f172a] to-[#0d9488] text-white px-5 py-3.5 flex items-center justify-between">
+                <h3 class="font-extrabold text-base sm:text-lg">معاينة صورة ملخص الشهر</h3>
+                <button type="button" onclick="closeModal('image-modal')" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-lg font-bold">×</button>
+            </div>
+            <div class="p-4 overflow-y-auto flex-1 bg-slate-100 text-center">
+                <p class="text-xs sm:text-sm font-bold text-slate-600 mb-3">
+                    يمكنك الضغط على زر التنزيل بالأسفل أو الضغط المطوّل على الصورة لحفظها في معرض الصور
+                </p>
+                <img id="preview-img-el" src="" alt="معاينة الصورة" class="max-w-full h-auto mx-auto rounded-xl shadow-md border border-slate-300 bg-white">
+            </div>
+            <div class="p-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-center gap-3">
+                <a id="download-img-link" href="#" download="ملخص_التحصيل_الشهري.png"
+                    class="flex-1 sm:flex-none min-w-[180px] bg-[#0d9488] hover:bg-teal-700 text-white font-bold py-2.5 px-5 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm active:scale-95">
+                    تنزيل الصورة في المعرض
+                </a>
+                <button type="button" onclick="closeModal('image-modal')"
+                    class="flex-1 sm:flex-none min-w-[120px] bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 px-5 rounded-xl transition-all text-sm">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد مسح البيانات -->
+    <div id="reset-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden border border-slate-200">
+            <div class="p-5 text-center">
+                <div class="w-14 h-14 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-3 text-2xl font-black">!</div>
+                <h3 class="text-lg font-extrabold text-slate-800 mb-1">تأكيد مسح البيانات</h3>
+                <p class="text-sm font-bold text-slate-600">
+                    هل أنت متأكد من مسح جميع بيانات المحصل والأرقام المدخلة؟
+                </p>
+            </div>
+            <div class="px-5 pb-5 flex items-center justify-center gap-3">
+                <button type="button" onclick="confirmReset()"
+                    class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl shadow transition-all text-sm active:scale-95">
+                    نعم، مسح الكل
+                </button>
+                <button type="button" onclick="closeModal('reset-modal')"
+                    class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 rounded-xl transition-all text-sm">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار Toast -->
+    <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2 px-5 py-3 rounded-xl shadow-xl font-bold text-sm text-white bg-emerald-600">
+        <span id="toast-text">تم بنجاح</span>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'water_collection_calculator_v2';
+        const INPUT_IDS = [
+            'collector-name',
+            'collector-code',
+            'collector-phone',
+            'issue-total',
+            'issue-collected',
+            'rabt-total',
+            'rabt-collected'
+        ];
+
+        let toastTimer = null;
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const text = document.getElementById('toast-text');
+            if (!toast || !text) return;
+
+            text.textContent = message;
+            toast.className = 'no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-2 px-5 py-3 rounded-xl shadow-xl font-bold text-sm text-white ' +
+                (type === 'error' ? 'bg-rose-600' : 'bg-emerald-600');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        function formatMoney(num) {
+            const safe = Number.isFinite(num) ? num : 0;
+            return safe.toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function getFormattedDateTime() {
+            const now = new Date();
+            const dayName = now.toLocaleDateString('ar-EG', { weekday: 'long' });
+            const dateStr = now.toLocaleDateString('ar-EG', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const period = hours >= 12 ? 'م' : 'ص';
+            hours = hours % 12 || 12;
+            const timeStr = `${String(hours).padStart(2, '0')}:${minutes}:${seconds} ${period}`;
+
+            return { dayName, dateStr, timeStr };
+        }
+
+        function updateDateTime() {
+            const { dayName, dateStr, timeStr } = getFormattedDateTime();
+            const dayEl = document.getElementById('live-day');
+            const dateEl = document.getElementById('live-date');
+            const timeEl = document.getElementById('live-time');
+
+            if (dayEl) dayEl.textContent = dayName;
+            if (dateEl) dateEl.textContent = dateStr;
+            if (timeEl) timeEl.textContent = timeStr;
+        }
+
+        function saveData() {
+            try {
+                const payload = {};
+                INPUT_IDS.forEach(id => {
+                    const el = document.getElementById(id);
+                    payload[id] = el ? el.value : '';
+                });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (err) {
+                console.error('خطأ أثناء حفظ البيانات:', err);
+            }
+        }
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const payload = JSON.parse(raw);
+                INPUT_IDS.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && payload[id] !== undefined) {
+                        el.value = payload[id];
+                    }
+                });
+            } catch (err) {
+                console.error('خطأ أثناء تحميل البيانات:', err);
+            }
+        }
+
+        function getCalculations() {
+            const issueTotal = parseFloat(document.getElementById('issue-total').value) || 0;
+            const issueCollected = parseFloat(document.getElementById('issue-collected').value) || 0;
+            const rabtTotal = parseFloat(document.getElementById('rabt-total').value) || 0;
+            const rabtCollected = parseFloat(document.getElementById('rabt-collected').value) || 0;
+
+            const issuePercent = issueTotal > 0 ? (issueCollected / issueTotal) * 100 : 0;
+            const rabtPercent = rabtTotal > 0 ? (rabtCollected / rabtTotal) * 100 : 0;
+
+            const monthTotal = issueTotal + rabtTotal;
+            const monthCollected = issueCollected + rabtCollected;
+            const monthPercent = monthTotal > 0 ? (monthCollected / monthTotal) * 100 : 0;
+
+            return {
+                issueTotal,
+                issueCollected,
+                issuePercent,
+                rabtTotal,
+                rabtCollected,
+                rabtPercent,
+                monthTotal,
+                monthCollected,
+                monthPercent
+            };
+        }
+
+        function calculate() {
+            const calc = getCalculations();
+
+            document.getElementById('issue-percent-text').textContent = calc.issuePercent.toFixed(2) + '%';
+            document.getElementById('issue-progress').style.width = Math.min(Math.max(calc.issuePercent, 0), 100) + '%';
+
+            document.getElementById('rabt-percent-text').textContent = calc.rabtPercent.toFixed(2) + '%';
+            document.getElementById('rabt-progress').style.width = Math.min(Math.max(calc.rabtPercent, 0), 100) + '%';
+
+            document.getElementById('month-total').textContent = formatMoney(calc.monthTotal);
+            document.getElementById('month-collected').textContent = formatMoney(calc.monthCollected);
+            document.getElementById('month-percent-text').textContent = calc.monthPercent.toFixed(2) + '%';
+            document.getElementById('month-progress').style.width = Math.min(Math.max(calc.monthPercent, 0), 100) + '%';
+
+            saveData();
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openResetModal() {
+            openModal('reset-modal');
+        }
+
+        function confirmReset() {
+            INPUT_IDS.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (err) {}
+            calculate();
+            closeModal('reset-modal');
+            showToast('تم مسح جميع البيانات بنجاح');
+        }
+
+        function buildStaticA4Clone() {
+            const original = document.getElementById('report-area');
+            const clone = original.cloneNode(true);
+            clone.classList.add('a4-fixed-export');
+
+            const origInputs = original.querySelectorAll('input');
+            const cloneInputs = clone.querySelectorAll('input');
+
+            origInputs.forEach((input, idx) => {
+                const target = cloneInputs[idx];
+                if (!target) return;
+                const box = document.createElement('div');
+                box.className = 'w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold';
+                if (input.type === 'number') {
+                    box.textContent = formatMoney(parseFloat(input.value) || 0);
+                    box.classList.add('pl-12', 'text-base');
+                } else {
+                    box.textContent = input.value.trim() || '---';
+                    box.classList.add('text-sm');
+                    if (input.getAttribute('dir') === 'ltr') {
+                        box.setAttribute('dir', 'ltr');
+                        box.classList.add('text-right');
+                    }
+                }
+                target.parentNode.replaceChild(box, target);
+            });
+
+            return clone;
+        }
+
+        function openPrintPreview() {
+            const container = document.getElementById('print-preview-container');
+            container.innerHTML = '';
+            const clone = buildStaticA4Clone();
+            clone.style.boxShadow = '0 12px 35px rgba(15,23,42,0.28)';
+            container.appendChild(clone);
+            openModal('print-modal');
+        }
+
+        function executePrintNow() {
+            closeModal('print-modal');
+            setTimeout(() => window.print(), 200);
+        }
+
+        // بناء قالب الصورة المستقل A4 (بيانات المحصل + إجمالي الشهر فقط)
+        function buildSummaryImageCard() {
+            const { dayName, dateStr, timeStr } = getFormattedDateTime();
+            const calc = getCalculations();
+
+            const name = document.getElementById('collector-name').value.trim() || '---';
+            const code = document.getElementById('collector-code').value.trim() || '---';
+            const phone = document.getElementById('collector-phone').value.trim() || '---';
+
+            const card = document.createElement('div');
+            card.setAttribute('dir', 'rtl');
+            card.style.cssText = `
+                width: 794px;
+                height: 1123px;
+                background: linear-gradient(145deg, #0f172a 0%, #0284c7 52%, #0d9488 100%);
+                padding: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: 'Cairo', 'Tajawal', Tahoma, Arial, sans-serif;
+                letter-spacing: 0;
+            `;
+
+            card.innerHTML = `
+                <div style="
+                    width: 100%;
+                    height: 100%;
+                    background: #ffffff;
+                    border-radius: 26px;
+                    border: 5px solid #fbbf24;
+                    overflow: hidden;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    box-shadow: 0 24px 50px rgba(15,23,42,0.35);
+                ">
+                    <div style="background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 60%, #0284c7 100%); color: #fff; padding: 34px 32px; text-align: center;">
+                        <div style="display: inline-block; background: rgba(251,191,36,0.18); border: 1px solid rgba(251,191,36,0.6); color: #fde68a; padding: 6px 18px; border-radius: 999px; font-size: 14px; font-weight: 800; margin-bottom: 12px;">
+                            ${dayName} - ${dateStr} - ${timeStr}
+                        </div>
+                        <h2 style="margin: 0; font-size: 25px; font-weight: 900; line-height: 1.45;">
+                            شركة مياه الشرب والصرف الصحي بالدقهلية - منطقة منية النصر
+                        </h2>
+                        <p style="margin: 8px 0 0; font-size: 16px; font-weight: 700; color: #bae6fd;">
+                            بطاقة ملخص التحصيل الشهري
+                        </p>
+                    </div>
+
+                    <div style="padding: 36px 40px; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px;">
+                        <div style="background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 22px; padding: 26px;">
+                            <div style="font-size: 18px; font-weight: 900; color: #0f172a; margin-bottom: 18px; border-right: 5px solid #1d4ed8; padding-right: 12px;">
+                                بيانات المحصل
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+                                <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; text-align: center;">
+                                    <div style="font-size: 13px; font-weight: 700; color: #64748b; margin-bottom: 6px;">اسم المحصل</div>
+                                    <div style="font-size: 18px; font-weight: 900; color: #0f172a;">${name}</div>
+                                </div>
+                                <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; text-align: center;">
+                                    <div style="font-size: 13px; font-weight: 700; color: #64748b; margin-bottom: 6px;">كود المحصل</div>
+                                    <div style="font-size: 18px; font-weight: 900; color: #1d4ed8;" dir="ltr">${code}</div>
+                                </div>
+                                <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; text-align: center;">
+                                    <div style="font-size: 13px; font-weight: 700; color: #64748b; margin-bottom: 6px;">رقم الهاتف</div>
+                                    <div style="font-size: 18px; font-weight: 900; color: #0f766e;" dir="ltr">${phone}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); border-radius: 24px; padding: 34px 28px; color: #fff; text-align: center; border: 3px solid #fbbf24;">
+                            <div style="font-size: 20px; font-weight: 900; color: #fde68a; margin-bottom: 24px;">
+                                إجمالي الشهر ونسبة التحصيل
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 22px;">
+                                <div style="background: rgba(255,255,255,0.1); border-radius: 18px; padding: 22px;">
+                                    <div style="font-size: 14px; font-weight: 700; color: #bae6fd; margin-bottom: 8px;">إجمالي ربط الشهر</div>
+                                    <div style="font-size: 30px; font-weight: 900; color: #fff;" dir="ltr">${formatMoney(calc.monthTotal)} <span style="font-size: 15px;">ج.م</span></div>
+                                </div>
+                                <div style="background: rgba(255,255,255,0.1); border-radius: 18px; padding: 22px;">
+                                    <div style="font-size: 14px; font-weight: 700; color: #a7f3d0; margin-bottom: 8px;">المحصل من إجمالي الشهر</div>
+                                    <div style="font-size: 30px; font-weight: 900; color: #6ee7b7;" dir="ltr">${formatMoney(calc.monthCollected)} <span style="font-size: 15px;">ج.م</span></div>
+                                </div>
+                            </div>
+                            <div style="background: rgba(2,6,23,0.45); border: 2px solid rgba(251,191,36,0.65); border-radius: 20px; padding: 26px;">
+                                <div style="font-size: 16px; font-weight: 800; color: #fde68a; margin-bottom: 8px;">النسبة المئوية المحصلة من إجمالي الشهر</div>
+                                <div style="font-size: 56px; font-weight: 900; color: #fbbf24; line-height: 1.15;" dir="ltr">${calc.monthPercent.toFixed(2)}%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: #f8fafc; border-top: 4px solid #0284c7; padding: 20px 28px; text-align: center;">
+                        <div style="font-size: 15px; font-weight: 900; color: #0f172a;">
+                            مصمم الموقع الفنان عبدالله العدوي أمين الثقافة والفنون بحزب حماة الوطن أمانة منية النصر
+                        </div>
+                        <div style="font-size: 13px; font-weight: 700; color: #475569; margin-top: 4px;">
+                            الموظف بشركة مياه الشرب والصرف الصحى بالدقهلية منطقة منية النصر
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            return card;
+        }
+
+        async function captureElementToCanvas(element, width, height, scale = 2) {
+            if (typeof html2canvas === 'undefined') {
+                throw new Error('مكتبة html2canvas غير متاحة');
+            }
+            const wrapper = document.createElement('div');
+            wrapper.style.cssText = `position: fixed; left: -99999px; top: 0; width: ${width}px; height: ${height}px; z-index: -1; background: #ffffff;`;
+            wrapper.appendChild(element);
+            document.body.appendChild(wrapper);
+
+            try {
+                return await html2canvas(element, {
+                    width,
+                    height,
+                    scale,
+                    useCORS: true,
+                    backgroundColor: '#ffffff'
+                });
+            } finally {
+                document.body.removeChild(wrapper);
+            }
+        }
+
+        async function downloadPDF() {
+            const btn = document.getElementById('btn-pdf');
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'جاري تجهيز PDF...';
+
+            try {
+                if (typeof window.jspdf === 'undefined' || typeof html2canvas === 'undefined') {
+                    showToast('تعذر تحميل مكتبة PDF، جاري فتح نافذة الطباعة', 'error');
+                    setTimeout(() => window.print(), 350);
+                    return;
+                }
+
+                const clone = buildStaticA4Clone();
+                const canvas = await captureElementToCanvas(clone, 794, 1123, 2);
+                const imgData = canvas.toDataURL('image/png', 1.0);
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                pdf.addImage(imgData, 'PNG', 0, 0, 210, 297);
+                pdf.save('تقرير_التحصيل_الشهري.pdf');
+                showToast('تم تحميل ملف PDF على صفحة A4 كاملة بنجاح');
+            } catch (err) {
+                console.error(err);
+                showToast('حدث خطأ أثناء تصدير PDF', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        }
+
+        async function downloadImage() {
+            const btn = document.getElementById('btn-img');
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'جاري تجهيز الصورة...';
+
+            try {
+                const card = buildSummaryImageCard();
+                const canvas = await captureElementToCanvas(card, 794, 1123, 2);
+                const dataUrl = canvas.toDataURL('image/png', 1.0);
+                const dateStamp = new Date().toISOString().slice(0, 10);
+
+                const imgEl = document.getElementById('preview-img-el');
+                const dlLink = document.getElementById('download-img-link');
+                imgEl.src = dataUrl;
+                dlLink.href = dataUrl;
+                dlLink.download = `ملخص_التحصيل_الشهري_${dateStamp}.png`;
+
+                openModal('image-modal');
+                showToast('تم تجهيز صورة ملخص الشهر للمعاينة والحفظ');
+            } catch (err) {
+                console.error(err);
+                showToast('تعذر إنشاء الصورة حالياً', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        }
+
+        ['print-modal', 'image-modal', 'reset-modal'].forEach(modalId => {
+            const modalEl = document.getElementById(modalId);
+            if (modalEl) {
+                modalEl.addEventListener('click', (e) => {
+                    if (e.target === modalEl) closeModal(modalId);
+                });
+            }
+        });
+
+        INPUT_IDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', calculate);
+            el.addEventListener('change', calculate);
+        });
+
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+        loadData();
+        calculate();
+    </script>
+</body>
+</html>
